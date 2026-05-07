@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: docker.io/library/postgres:18
+    environment:
+      POSTGRES_DB: workout_manager
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      PGDATA: /var/lib/postgresql/18/data
+    volumes:
+      - ./postgresql:/var/lib/postgresql
+    ports:
+      - "5432:5432"
+
+  app:
+    build:
+      context: .
+      dockerfile: Containerfile
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/workout_manager
+      PORT: 3000
+      STATIC_DIR: /app/static
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
